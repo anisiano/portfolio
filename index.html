@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anis Abbas</title>
+<meta name="description" content="Anis Abbas, telecommunications engineer from Algiers. Master's in Telecommunication Systems (USTHB), thesis on Wi-Fi security (WPA3, EAP-TLS), cybersecurity and wireless networks.">
+<meta property="og:title" content="Anis Abbas, telecommunications engineer">
+<meta property="og:description" content="Master's in Telecommunication Systems, Wi-Fi security, wireless networks and cybersecurity.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b14'/%3E%3Cpath d='M8 13a11 11 0 0 1 16 0M11 17a6.5 6.5 0 0 1 10 0' stroke='%232fe6e0' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='22' r='2.5' fill='%232fe6e0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal site of a telecom engineer with a Master's in Telecommunication Systems and a cybersecurity track: confident, technical, alive
+   IDEA a live signal console: the page behaves like the instruments he trained on (network map, constellation diagram, spectrum analyser, terminal)
+   PICTURE an interactive console in the hero with three live modes; the visitor can change the SNR and watch the constellation degrade
+   COLOUR one night palette: deep fibre ink #070b14, optical cyan #2fe6e0 leading, signal blue #4c7dff support, coral #ff5c5c for security and alerts
+   TYPE Space Grotesk 700 for display, Inter for text, JetBrains Mono only inside the instruments and the terminal
+   LAYOUT laptop: name and Master's on the left, console on the right, figures band below; phone: name, console, intro, figures */
+:root{color-scheme:dark;--bg:#070b14;--bg2:#0c1322;--panel:#0f1828;--line:#1d2a40;--ink:#eaf2ff;--mute:#9fb0c8;--cy:#2fe6e0;--bl:#4c7dff;--co:#ff5c5c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,50px)}
+h3{font-size:22px}
+p{margin:0 0 14px;max-width:68ch}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(47,230,224,.09),transparent 65%);pointer-events:none;z-index:4;opacity:0;transition:opacity .4s;mix-blend-mode:screen}
+.kbd{font:600 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--cy)}
+.boot{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;animation:bootOut .5s ease 1.5s forwards;pointer-events:none}
+.boot div{font:600 15px "JetBrains Mono",monospace;color:var(--cy)}
+.boot div::after{content:"";display:inline-block;width:9px;height:16px;background:var(--cy);margin-left:6px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes bootOut{to{opacity:0;visibility:hidden}}
+@keyframes blink{50%{opacity:0}}
+nav{position:sticky;top:0;z-index:10;background:rgba(7,11,20,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:700 22px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 0 var(--cy);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(47,230,224,.6)}100%{box-shadow:0 0 0 12px rgba(47,230,224,0)}}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.menu{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;place-content:center;gap:5px;padding:0}
+.menu span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s}
+nav.open .menu span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.open .menu span:nth-child(2){opacity:0}
+nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;color:var(--mute)}
+.links a:hover,.links a:focus-visible,.links a.on{color:var(--ink);background:var(--panel);outline:none}
+.hero{position:relative;overflow:hidden;padding-top:clamp(32px,5vw,64px)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,rgba(76,125,255,.16),transparent 70%),radial-gradient(40% 50% at 10% 90%,rgba(47,230,224,.10),transparent 70%);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"a c" "b c";column-gap:clamp(24px,4vw,56px);align-items:center}
+.ha{grid-area:a;align-self:end}.hb{grid-area:b;align-self:start}.console{grid-area:c}
+.hero .role{margin-bottom:0}
+.idrow{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:clamp(30px,3vw,40px)}
+.idrow .status{margin-bottom:0}
+.avatar{position:relative;width:clamp(130px,13vw,176px);aspect-ratio:1;flex:none;border-radius:50%;padding:4px;background:conic-gradient(from var(--a,0deg),var(--cy),var(--bl),transparent 60%,var(--cy));animation:spin 6s linear infinite}
+.avatar::before,.avatar::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--cy);opacity:0;animation:wave 3s ease-out infinite}
+.avatar::after{animation-delay:1.5s}
+.avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg);background:var(--bg2)}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+@keyframes wave{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.45);opacity:0}}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--cy);background:rgba(47,230,224,.08);border:1px solid rgba(47,230,224,.25);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--cy)}
+.name{font-size:clamp(56px,8vw,104px);line-height:.95}
+.deg{font-size:clamp(19px,2vw,23px);font-weight:600;margin:18px 0 6px}
+.deg b{color:var(--cy);font-weight:600}
+.role{font:500 17px "JetBrains Mono",monospace;color:var(--mute);min-height:1.7em;margin-bottom:18px}
+.role span{color:var(--ink);border-right:2px solid var(--cy);padding-right:3px}
+.intro{color:var(--mute);font-size:17px;margin-top:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--panel);transition:transform .2s,border-color .2s}
+.btn.main{background:var(--cy);color:#04121a;border-color:var(--cy)}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);border-color:var(--cy);outline:none}
+.console{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(47,230,224,.25)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{font:600 13px "JetBrains Mono",monospace;color:var(--mute);background:transparent;border:1px solid transparent;border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--cy);border-color:rgba(47,230,224,.35);background:rgba(47,230,224,.08)}
+.tabs button:focus-visible{outline:2px solid var(--cy)}
+.live{font:600 12px "JetBrains Mono",monospace;color:var(--co);display:flex;align-items:center;gap:6px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--co);animation:blink 1.2s steps(1) infinite}
+.scope{position:relative;height:clamp(280px,32vw,380px);cursor:crosshair}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding:12px 14px;border-top:1px solid var(--line);flex-wrap:wrap;font:500 13px "JetBrains Mono",monospace;color:var(--mute);min-height:62px}
+.cfoot b{color:var(--ink);font-weight:600}
+.ctrl{display:flex;align-items:center;gap:10px}
+.ctrl label{white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:150px;height:6px;border-radius:3px;background:var(--line);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--cy);border:3px solid var(--bg);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--cy);border:3px solid var(--bg);cursor:pointer}
+input[type=range]:focus-visible{outline:2px solid var(--cy);outline-offset:4px}
+.figs{background:var(--bg2);border-block:1px solid var(--line);padding:clamp(28px,4vw,48px) max(5vw,16px)}
+.figs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 0}
+.figs .wrap>div{padding:4px clamp(14px,2vw,28px);border-left:1px solid var(--line)}
+.figs .wrap>div:first-child{border-left:0;padding-left:0}
+.figs b{display:block;font:700 clamp(28px,3vw,44px)/1.05 "Space Grotesk",sans-serif;color:var(--cy);margin-bottom:8px}
+.figs div:nth-child(2) b{color:var(--ink)}
+.figs div:nth-child(4) b{color:var(--co)}
+.figs div:nth-child(5) b{color:var(--bl)}
+.figs span{display:block;font-size:15px;line-height:1.45;color:var(--mute)}
+@media(max-width:1100px){.figs .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.figs .wrap>div:nth-child(4){border-left:0;padding-left:0}}
+@media(max-width:640px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0}.figs .wrap>div{border-left:0;padding-left:0}.figs .wrap>div:nth-child(even){border-left:1px solid var(--line);padding-left:16px}.figs .wrap>div:first-child{grid-column:1/-1}.figs .wrap>div:first-child~div:nth-child(even){border-left:0;padding-left:0}.figs .wrap>div:first-child~div:nth-child(odd){border-left:1px solid var(--line);padding-left:16px}}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.head p{color:var(--mute);margin:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.lead{font-size:19px}
+.about p{color:var(--mute)}
+.about p.lead{color:var(--ink)}
+.mcard{background:linear-gradient(135deg,rgba(47,230,224,.10),rgba(76,125,255,.08));border:1px solid rgba(47,230,224,.3);border-radius:18px;padding:24px;margin-top:8px}
+.mcard .k{font-size:14px;color:var(--cy);font-weight:600}
+.mcard h3{font-size:26px;margin:6px 0 4px}
+.mcard .w{color:var(--mute);margin-bottom:16px}
+.mstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mstats div{background:rgba(7,11,20,.55);border-radius:12px;padding:12px}
+.mstats b{display:block;font:700 22px "Space Grotesk",sans-serif;white-space:nowrap}
+.mstats span{font-size:13px;color:var(--mute)}
+.langs{display:grid;gap:14px;margin-top:22px}
+.lang .row{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.lang em{font-style:normal;color:var(--mute);font-weight:500;white-space:nowrap}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--bl),var(--cy));transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.alt{background:var(--bg2)}
+.track{position:relative;height:110px;margin:4px 0 34px}
+.axis{position:absolute;left:0;right:0;bottom:0;height:24px;border-top:2px solid var(--line)}
+.axis span{position:absolute;top:6px;transform:translateX(-50%);font:500 13px "JetBrains Mono",monospace;color:var(--mute)}
+.pkt{position:absolute;bottom:20px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--cy);box-shadow:0 0 14px var(--cy);animation:travel 9s linear infinite}
+@keyframes travel{from{left:0}to{left:100%}}
+.seg{position:absolute;bottom:36px;height:48px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:14px;display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden}
+.seg.m{background:linear-gradient(90deg,var(--bl),var(--cy));color:#04121a;border:0;height:58px}
+.seg.n{background:transparent;border:1.5px dashed var(--cy);color:var(--cy)}
+.pin{position:absolute;bottom:24px;width:2px;height:78px;background:var(--co)}
+.pin::after{content:"";position:absolute;top:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--co)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s,transform .2s}
+.step:hover{border-color:var(--cy);transform:translateY(-3px)}
+.step.m{border-color:rgba(47,230,224,.5);box-shadow:0 0 0 1px rgba(47,230,224,.2) inset}
+.when{font:500 13px "JetBrains Mono",monospace;color:var(--cy)}
+.step h3{margin:8px 0 4px;font-size:20px}
+.where{font-weight:600;margin-bottom:10px;font-size:15px}
+.step p{font-size:15px;color:var(--mute);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;background:rgba(76,125,255,.12);border:1px solid rgba(76,125,255,.3);color:#cfdcff}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);transition:transform .25s,border-color .25s;transform-style:preserve-3d}
+.proj:hover{border-color:var(--cy)}
+.proj.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.proj .art{height:200px;background:var(--bg2);position:relative}
+.proj.big .art{height:auto;min-height:260px}
+.proj .art canvas{position:absolute;inset:0;width:100%;height:100%}
+.proj .body{padding:22px 24px 24px}
+.tag{font:500 13px "JetBrains Mono",monospace;color:var(--cy)}
+.proj h3{margin:8px 0 10px}
+.proj p{font-size:15px;color:var(--mute)}
+.proj details{font-size:15px}
+.proj summary{cursor:pointer;font-weight:600;color:var(--cy);min-height:36px;display:flex;align-items:center}
+.proj summary:focus-visible{outline:2px solid var(--cy)}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative;overflow:hidden}
+.skill::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c)}
+.skill .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);margin-bottom:14px}
+.skill .ic svg{width:24px;height:24px}
+.skill p{font-size:15px;color:var(--mute)}
+.term{background:#050810;border:1px solid var(--line);border-radius:16px;overflow:hidden;font:14px/1.7 "JetBrains Mono",monospace}
+.tbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--mute);font-size:13px}
+.tbar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.tbar i:nth-child(1){background:var(--co)}.tbar i:nth-child(2){background:#f5c84b}.tbar i:nth-child(3){background:var(--cy)}
+.tout{height:340px;overflow-y:auto;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tout .p{color:var(--cy)}.tout .h{color:var(--bl)}.tout .e{color:var(--co)}.tout .d{color:var(--mute)}
+.tin{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
+.tin span{color:var(--cy);white-space:nowrap}
+.tin input{flex:1;background:transparent;border:0;color:var(--ink);font:16px "JetBrains Mono",monospace;min-height:36px;outline:none}
+.hints{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.hints button{font:500 13px "JetBrains Mono",monospace;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer}
+.hints button:hover,.hints button:focus-visible{color:var(--cy);border-color:var(--cy);outline:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--cy);color:#04121a;border-color:var(--cy)}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(19em,1fr));gap:12px}
+.cert{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;transition:border-color .2s,transform .2s}
+.cert:hover,.cert:focus-visible{border-color:var(--c);transform:translateY(-2px);outline:none}
+.cert .dot{width:40px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--c) 16%,transparent);display:grid;place-items:center;font:700 14px "Space Grotesk",sans-serif;color:var(--c)}
+.cert b{display:block;font-size:16px;line-height:1.35}
+.cert span{display:block;font-size:14px;color:var(--mute);margin-top:3px}
+.cert em{font-style:normal;font:500 12px "JetBrains Mono",monospace;color:var(--c);display:block;margin-top:8px}
+.contact{position:relative;overflow:hidden}
+.contact .box{background:linear-gradient(135deg,rgba(47,230,224,.14),rgba(76,125,255,.14));border:1px solid rgba(47,230,224,.35);border-radius:24px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+.contact h2{font-size:clamp(34px,5vw,60px)}
+.mail{font:700 clamp(22px,2.8vw,32px) "Space Grotesk",sans-serif;text-decoration:none;overflow-wrap:anywhere;color:var(--cy)}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);text-decoration:none;font-weight:600;transition:border-color .2s,transform .2s}
+.soc svg{width:18px;height:18px}
+.soc:hover,.soc:focus-visible{border-color:var(--cy);transform:translateY(-2px);outline:none}
+.copy{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--cy);background:transparent;color:var(--cy);cursor:pointer;margin-top:16px}
+.copy:hover,.copy:focus-visible{background:var(--cy);color:#04121a;outline:none}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:960px){.skills{grid-template-columns:minmax(0,1fr)}.projects{grid-template-columns:minmax(0,1fr)}.proj.big{grid-template-columns:minmax(0,1fr)}.proj.big .art{min-height:220px}}
+@media(max-width:820px){.hgrid,.split,.contact .box{grid-template-columns:minmax(0,1fr)}.hgrid{grid-template-areas:"a" "c" "b";row-gap:20px}.track{display:none}}
+@media(max-width:1020px){.menu{display:grid}.links{display:none;width:100%;flex-direction:column;padding:6px 0 10px}nav.open .links{display:flex}.links a{padding:13px 12px;font-size:16px}nav .wrap{padding-block:10px}}
+@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none;padding:0 10px}.live{display:none}.chead{flex-wrap:nowrap}.cfoot{font-size:12px}.mstats{grid-template-columns:repeat(2,minmax(0,1fr))}input[type=range]{width:120px}.tout{height:300px}}
+.taphint{display:none}
+@media(hover:none){.kbhint{display:none}.taphint{display:inline}}
+@media(prefers-reduced-motion:reduce){.avatar,.avatar::before,.avatar::after{animation:none}html{scroll-behavior:auto}.boot{display:none}.pkt,.bar i,.logo i,.live i{animation:none}.btn:hover,.step:hover,.cert:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="boot" aria-hidden="true"><div>establishing link to anis.abbas</div></div>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Anis Abbas</a>
+    <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#journey">Journey</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/anis-abbas-993218217/" target="_blank" rel="noopener" aria-label="LinkedIn profile">LinkedIn ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap hgrid">
+    <div class="ha">
+      <div class="idrow">
+        <div class="avatar"><img src="data:image/jpeg;base64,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" alt="Portrait of Anis Abbas" width="220" height="220"></div>
+      </div>
+      <h1 class="name">Anis Abbas</h1>
+      <p class="deg">Telecommunications engineer, <b>Master's in Telecommunication Systems</b> from USTHB</p>
+      <p class="role" aria-live="polite">&gt; <span id="typed">wireless and network systems</span></p>
+    </div>
+    <div class="hb">
+      <p class="intro">I design and analyse communication systems, from the physical signal to the network that carries it, and I train to defend those networks through a dedicated cybersecurity track.</p>
+      <div class="btns">
+        <a class="btn main" href="#projects">See my work</a>
+        <a class="btn" href="#terminal">Open the terminal</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="console">
+      <div class="chead">
+        <div class="tabs" role="tablist" aria-label="Signal console">
+          <button role="tab" aria-selected="true" data-m="wifi" id="t-wifi">wi-fi defence</button>
+          <button role="tab" aria-selected="false" data-m="net" id="t-net">network</button>
+          <button role="tab" aria-selected="false" data-m="qam" id="t-qam">16-QAM</button>
+          <button role="tab" aria-selected="false" data-m="fft" id="t-fft">spectrum</button>
+        </div>
+        <div class="live"><i></i>LIVE</div>
+      </div>
+      <div class="scope" id="scope"><canvas id="cv" aria-label="Animated signal console"></canvas></div>
+      <div class="cfoot" id="cfoot"></div>
+    </div>
+  </div>
+</header>
+
+<section class="figs" aria-label="Key figures">
+  <div class="wrap">
+    <div><b>Master's</b><span>in Telecommunication Systems, USTHB</span></div>
+    <div><b data-n="17">17/20</b><span>Master's thesis grade</span></div>
+    <div><b>14th / 49</b><span>final ranking in my Master's class</span></div>
+    <div><b data-n="2">2</b><span>internships at Algeria Telecom, one in its SOC</span></div>
+    <div><b data-n="9">9</b><span>certificates and trainings</span></div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap split">
+    <div>
+      <h2>From the signal to the system that protects it</h2>
+      <div class="mcard">
+        <div class="k">Highest degree</div>
+        <h3>Master's in Telecommunications</h3>
+        <div class="w">Specialisation Telecommunication Systems, USTHB, Algiers</div>
+        <div class="mstats">
+          <div><b>17/20</b><span>thesis</span></div>
+          <div><b>14.42</b><span>final year /20</span></div>
+          <div><b>12.63</b><span>overall /20</span></div>
+          <div><b>14th</b><span>of 49</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="lead">I hold a Master's in Telecommunications, specialisation Telecommunication Systems, and a Licence in Telecommunications, both from the University of Science and Technology Houari Boumediene (USTHB) in Algiers.</p>
+      <p>Five years of engineering study gave me a solid base in communication systems, wireless and mobile networks, network architecture and signal processing. My Master's ended with my strongest year, a 14.42/20 average, and a thesis on Wi-Fi security (WPA3, EAP-TLS) graded 17/20, where my two fields meet.</p>
+      <p>In parallel I built a cybersecurity track: Cisco Networking Academy, a six-month GOMYCODE bootcamp following the CompTIA Security+ (701) curriculum, and an internship in the Security Operations Center of Algeria Telecom. I am at home in Linux environments (Kali, Parrot, Ubuntu) and I am now applying to international Master's programmes in communications engineering for 2027.</p>
+      <div class="langs" aria-label="Languages">
+        <div class="lang"><div class="row">Kabyle <em>Native, mother tongue</em></div><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="lang"><div class="row">Arabic <em>Native</em></div><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="lang"><div class="row">English <em>B2, IELTS Academic 6.5</em></div><div class="bar"><i style="width:72%"></i></div></div>
+        <div class="lang"><div class="row">French <em>B2, TCF</em></div><div class="bar"><i style="width:70%"></i></div></div>
+        <div class="lang"><div class="row">Italian <em>A1, learning</em></div><div class="bar"><i style="width:16%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="journey">
+  <div class="wrap">
+    <div class="head"><h2>Journey</h2><p>Each stage builds on the one before.</p></div>
+    <div class="track" id="track" aria-hidden="true"></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head"><h2>Research and work</h2><p><span class="kbhint">Hover</span><span class="taphint">Tap</span> the images: they are live.</p></div>
+    <div class="projects" id="projList"></div>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <div class="head"><h2>Skills across my fields</h2><p>Telecom at the core, security and code around it, design on the side.</p></div>
+    <div class="skills" id="skillList"></div>
+  </div>
+</section>
+
+<section class="band" id="terminal">
+  <div class="wrap split">
+    <div>
+      <h2>Ask the terminal</h2>
+      <p style="color:var(--mute);margin-top:16px">A small shell about me. Type a command, or tap one below.<span class="kbhint"> Press <span class="kbd">/</span> anywhere to jump here.</span></p>
+      <div class="hints" id="hints"></div>
+    </div>
+    <div class="term">
+      <div class="tbar"><i></i><i></i><i></i><span style="margin-left:8px">abbas@anis: ~</span></div>
+      <div class="tout" id="tout" aria-live="polite"></div>
+      <form class="tin" id="tform"><span>abbas@anis:~$</span><input id="tcmd" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type help"></form>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="certificates">
+  <div class="wrap">
+    <div class="head">
+      <h2>Certificates and trainings</h2>
+      <div class="filters" role="group" aria-label="Filter certificates">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="sec" aria-pressed="false">Cybersecurity</button>
+        <button type="button" data-f="tel" aria-pressed="false">Telecom and electronics</button>
+        <button type="button" data-f="com" aria-pressed="false">Community</button>
+      </div>
+    </div>
+    <div class="certs" id="certList"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap box">
+    <div><h2>Let's talk about signals, networks or security.</h2></div>
+    <div>
+      <p style="color:var(--mute)">Open to Master's research opportunities, internships and collaborations. Based in Algiers, Algeria.</p>
+      <a class="mail" href="mailto:anisabbas211@gmail.com">anisabbas211@gmail.com</a><br>
+      <button class="copy" type="button" id="copyBtn">Copy email</button>
+      <div class="socials">
+        <a class="soc" href="https://www.linkedin.com/in/anis-abbas-993218217/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>LinkedIn</a>
+        <a class="soc" href="https://github.com/anisiano" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Anis Abbas, telecommunications engineer</span><span>Designed and built in Algiers, 2026</span></div></footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C = {bg:'#0f1828',line:'#1d2a40',cy:'#2fe6e0',bl:'#4c7dff',co:'#ff5c5c',ink:'#eaf2ff',mute:'#9fb0c8'};
+let seed = 11;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+
+/* typing */
+const roles = ['wireless and network systems','Wi-Fi security','telecommunication systems','signal and image processing','network security','Master’s graduate, USTHB'];
+const typed = document.getElementById('typed');
+if (!reduce) {
+  let r = 0, c = roles[0].length, del = true;
+  const tick = () => {
+    const w = roles[r]; c += del ? -1 : 1;
+    typed.textContent = w.slice(0, Math.max(c, 0));
+    let wait = del ? 30 : 65;
+    if (!del && c >= w.length) { del = true; wait = 2000; }
+    else if (del && c <= 0) { del = false; r = (r + 1) % roles.length; wait = 300; }
+    setTimeout(tick, wait);
+  };
+  setTimeout(tick, 3000);
+}
+
+/* canvas helper */
+const fit = (cv) => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.max(1, r.width * d); cv.height = Math.max(1, r.height * d); const x = cv.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); return {x, W: r.width, H: r.height}; };
+
+/* hero console */
+const cv = document.getElementById('cv'), foot = document.getElementById('cfoot');
+let g = fit(cv), mode = 'net', mouse = null, snr = 18, frame = 0;
+const ro = new ResizeObserver(() => { g = fit(cv); initNet(); initWifi(); });
+ro.observe(cv);
+cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse = {x: e.clientX - r.left, y: e.clientY - r.top}; });
+cv.addEventListener('pointerleave', () => { mouse = null; });
+
+let nodes = [], packets = [];
+function initNet() {
+  const n = Math.round(Math.min(34, Math.max(16, g.W * g.H / 9000)));
+  nodes = Array.from({length: n}, (_, i) => ({x: rnd() * g.W, y: rnd() * g.H, vx: (rnd() - .5) * .35, vy: (rnd() - .5) * .35, r: i < 4 ? 6 : 3 + rnd() * 2, hub: i < 4}));
+  packets = [];
+}
+initNet();
+const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+function drawNet(x, W, H) {
+  x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
+  const lim = Math.min(160, W / 3.2);
+  for (const n of nodes) {
+    n.x += n.vx; n.y += n.vy;
+    if (n.x < 0 || n.x > W) n.vx *= -1;
+    if (n.y < 0 || n.y > H) n.vy *= -1;
+    if (mouse) { const d = near(n, mouse); if (d < 140) { n.x += (mouse.x - n.x) * .004; n.y += (mouse.y - n.y) * .004; } }
+  }
+  const links = [];
+  for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+    const d = near(nodes[i], nodes[j]);
+    if (d < lim) { links.push([i, j]); x.strokeStyle = `rgba(76,125,255,${(1 - d / lim) * .55})`; x.lineWidth = 1; x.beginPath(); x.moveTo(nodes[i].x, nodes[i].y); x.lineTo(nodes[j].x, nodes[j].y); x.stroke(); }
+  }
+  if (mouse) for (const n of nodes) { const d = near(n, mouse); if (d < 150) { x.strokeStyle = `rgba(47,230,224,${(1 - d / 150) * .9})`; x.beginPath(); x.moveTo(n.x, n.y); x.lineTo(mouse.x, mouse.y); x.stroke(); } }
+  if (links.length && packets.length < 14 && Math.random() < .12) { const l = links[Math.floor(Math.random() * links.length)]; packets.push({a: l[0], b: l[1], t: 0, s: .012 + Math.random() * .02, c: Math.random() < .15 ? C.co : C.cy}); }
+  packets = packets.filter(p => p.t <= 1);
+  for (const p of packets) {
+    p.t += p.s; const A = nodes[p.a], B = nodes[p.b];
+    const px = A.x + (B.x - A.x) * p.t, py = A.y + (B.y - A.y) * p.t;
+    x.fillStyle = p.c; x.shadowColor = p.c; x.shadowBlur = 10; x.beginPath(); x.arc(px, py, 2.6, 0, 7); x.fill(); x.shadowBlur = 0;
+  }
+  for (const n of nodes) {
+    if (n.hub) { const pr = (frame % 120) / 120; x.strokeStyle = `rgba(47,230,224,${1 - pr})`; x.beginPath(); x.arc(n.x, n.y, n.r + pr * 22, 0, 7); x.stroke(); }
+    x.fillStyle = n.hub ? C.cy : C.bl; x.beginPath(); x.arc(n.x, n.y, n.r, 0, 7); x.fill();
+  }
+  if (mouse) { x.fillStyle = C.cy; x.beginPath(); x.arc(mouse.x, mouse.y, 5, 0, 7); x.fill(); }
+}
+
+/* Wi-Fi defence demo */
+const wf2 = {cl: [], at: [], pk: [], alerts: 0, last: 'none yet', idle: 180};
+const ATK = ['deauth flood', 'evil twin', 'rogue AP', 'brute force'];
+const DEF = {'deauth flood': 'blocked by PMF (WPA3)', 'evil twin': 'rejected by EAP-TLS', 'rogue AP': 'rejected by EAP-TLS', 'brute force': 'resisted by WPA3-SAE'};
+function initWifi() { wf2.cl = Array.from({length: 6}, (_, i) => ({a: i / 6 * 6.283 + .3, k: .78 + rnd() * .3, hit: 0})); wf2.at = []; wf2.pk = []; }
+initWifi();
+const cpos = (c, W, H) => { const r = Math.min(W, H) * .36 * c.k, a = c.a + frame * .0015; return {x: W / 2 + Math.cos(a) * r * 1.25, y: H / 2 + Math.sin(a) * r}; };
+function spawnAtk(px, py) { wf2.at.push({x: px, y: py, t0: frame, type: ATK[Math.floor(Math.random() * ATK.length)], tg: Math.floor(Math.random() * wf2.cl.length)}); wf2.idle = 0; }
+function drawWifi(x, W, H) {
+  x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
+  const ax = W / 2, ay = H / 2, maxR = Math.max(W, H) * .6;
+  for (let k = 0; k < 4; k++) { const R = (frame * 1.1 + k * maxR / 4) % maxR; x.strokeStyle = `rgba(47,230,224,${(1 - R / maxR) * .45})`; x.lineWidth = 1.5; x.beginPath(); x.arc(ax, ay, R, 0, 7); x.stroke(); }
+  const P = wf2.cl.map(c => cpos(c, W, H));
+  P.forEach(p => { x.strokeStyle = 'rgba(76,125,255,.22)'; x.lineWidth = 1; x.beginPath(); x.moveTo(ax, ay); x.lineTo(p.x, p.y); x.stroke(); });
+  if (Math.random() < .25) { const i = Math.floor(Math.random() * P.length); wf2.pk.push({c: i, out: Math.random() < .5, t: 0, s: .025 + Math.random() * .02, col: C.cy}); }
+  for (const a of wf2.at) {
+    const age = frame - a.t0;
+    if (age < 80 && age % 5 === 0) { wf2.pk.push({fx: a.x, fy: a.y, c: a.tg, t: 0, s: .05, col: C.co}); wf2.cl[a.tg].hit = 10; }
+    if (age === 80) { wf2.alerts++; wf2.last = a.type + ', ' + DEF[a.type].split(' by ')[1]; }
+  }
+  wf2.pk = wf2.pk.filter(p => p.t <= 1);
+  for (const p of wf2.pk) {
+    p.t += p.s; const cp = P[p.c]; if (!cp) { p.t = 2; continue; }
+    let sx, sy, ex, ey;
+    if (p.fx != null) { sx = p.fx; sy = p.fy; ex = cp.x; ey = cp.y; } else if (p.out) { sx = ax; sy = ay; ex = cp.x; ey = cp.y; } else { sx = cp.x; sy = cp.y; ex = ax; ey = ay; }
+    x.fillStyle = p.col; x.beginPath(); x.arc(sx + (ex - sx) * p.t, sy + (ey - sy) * p.t, p.col === C.co ? 3 : 2.2, 0, 7); x.fill();
+  }
+  wf2.cl.forEach((c, i) => { const p = P[i]; x.fillStyle = c.hit > 0 ? C.co : C.bl; x.beginPath(); x.arc(p.x, p.y, 6, 0, 7); x.fill(); x.strokeStyle = 'rgba(234,242,255,.25)'; x.beginPath(); x.arc(p.x, p.y, 10, 0, 7); x.stroke(); if (c.hit > 0) c.hit--; });
+  x.fillStyle = C.cy; x.fillRect(ax - 16, ay - 8, 32, 16); x.strokeStyle = C.cy; x.lineWidth = 2; x.beginPath(); x.moveTo(ax - 9, ay - 8); x.lineTo(ax - 13, ay - 22); x.moveTo(ax + 9, ay - 8); x.lineTo(ax + 13, ay - 22); x.stroke();
+  x.fillStyle = '#04121a'; x.fillRect(ax - 9, ay - 2, 4, 4); x.fillRect(ax - 2, ay - 2, 4, 4); x.fillRect(ax + 5, ay - 2, 4, 4);
+  x.font = '600 12px JetBrains Mono, monospace'; x.textAlign = 'center';
+  wf2.at = wf2.at.filter(a => frame - a.t0 < 160);
+  for (const a of wf2.at) {
+    const age = frame - a.t0, lx = Math.min(Math.max(a.x, 90), W - 90), ly = a.y < 34 ? a.y + 30 : a.y - 18;
+    if (age < 80) { const pu = 7 + Math.sin(age * .4) * 2; x.fillStyle = C.co; x.beginPath(); x.moveTo(a.x, a.y - pu); x.lineTo(a.x + pu, a.y); x.lineTo(a.x, a.y + pu); x.lineTo(a.x - pu, a.y); x.closePath(); x.fill(); x.fillText(a.type, lx, ly); }
+    else { const k = (age - 80) / 80; x.globalAlpha = 1 - k; x.strokeStyle = C.cy; x.lineWidth = 2; x.beginPath(); x.arc(a.x, a.y, 10 + k * 26, 0, 7); x.stroke(); x.strokeStyle = C.co; x.beginPath(); x.moveTo(a.x - 6, a.y - 6); x.lineTo(a.x + 6, a.y + 6); x.moveTo(a.x + 6, a.y - 6); x.lineTo(a.x - 6, a.y + 6); x.stroke(); x.fillStyle = C.cy; x.fillText(DEF[a.type], lx, ly); x.globalAlpha = 1; }
+  }
+  x.textAlign = 'start';
+  if (!wf2.at.length && ++wf2.idle > 200) { const side = Math.random() < .5; spawnAtk(side ? W * (.08 + Math.random() * .15) : W * (.77 + Math.random() * .15), H * (.15 + Math.random() * .7)); }
+}
+cv.addEventListener('click', e => { if (mode !== 'wifi') return; const r = cv.getBoundingClientRect(); spawnAtk(e.clientX - r.left, e.clientY - r.top); auto = false; });
+
+const lv = [-3, -1, 1, 3];
+let qErr = 0, qTot = 0;
+function drawQam(x, W, H) {
+  x.fillStyle = 'rgba(15,24,40,.22)'; x.fillRect(0, 0, W, H);
+  const s = Math.min(W, H) / 9, cx = W / 2, cy = H / 2;
+  x.strokeStyle = C.line; x.lineWidth = 1;
+  x.beginPath(); x.moveTo(cx - s * 4.3, cy); x.lineTo(cx + s * 4.3, cy); x.moveTo(cx, cy - s * 4.3); x.lineTo(cx, cy + s * 4.3); x.stroke();
+  for (const v of [-2, 0, 2]) { x.setLineDash([3, 5]); x.beginPath(); x.moveTo(cx + v * s, cy - s * 4.3); x.lineTo(cx + v * s, cy + s * 4.3); x.moveTo(cx - s * 4.3, cy + v * s); x.lineTo(cx + s * 4.3, cy + v * s); x.stroke(); x.setLineDash([]); }
+  const sigma = Math.sqrt(10 / (2 * Math.pow(10, snr / 10)));
+  for (let k = 0; k < 40; k++) {
+    const i = lv[Math.floor(Math.random() * 4)], q = lv[Math.floor(Math.random() * 4)];
+    const ri = i + gauss() * sigma, rq = q + gauss() * sigma;
+    const di = lv.reduce((a, b) => Math.abs(b - ri) < Math.abs(a - ri) ? b : a), dq = lv.reduce((a, b) => Math.abs(b - rq) < Math.abs(a - rq) ? b : a);
+    const bad = di !== i || dq !== q; qTot++; if (bad) qErr++;
+    x.fillStyle = bad ? C.co : C.cy; x.globalAlpha = .8; x.beginPath(); x.arc(cx + ri * s, cy - rq * s, 1.8, 0, 7); x.fill(); x.globalAlpha = 1;
+  }
+  for (const i of lv) for (const q of lv) { x.strokeStyle = C.ink; x.lineWidth = 1.5; x.beginPath(); x.arc(cx + i * s, cy - q * s, 4, 0, 7); x.stroke(); }
+  if (frame % 15 === 0) { const ser = qTot ? qErr / qTot : 0; const el = document.getElementById('ser'); if (el) el.textContent = ser < 1e-4 ? '< 0.0001' : ser.toFixed(4); if (qTot > 6000) { qErr = 0; qTot = 0; } }
+}
+
+let fftH = new Float32Array(96), wf = null;
+function drawFft(x, W, H) {
+  const top = H * .58, n = fftH.length, bw = W / n;
+  x.fillStyle = C.bg; x.fillRect(0, 0, W, top);
+  const tt = frame / 60;
+  const peaks = [{f: .22 + .03 * Math.sin(tt * .7), a: .9}, {f: .5, a: .7 + .2 * Math.sin(tt * 2)}, {f: .74 + .02 * Math.cos(tt), a: .55}];
+  if (mouse && mouse.y < top) peaks.push({f: mouse.x / W, a: 1});
+  x.strokeStyle = C.line; x.lineWidth = 1;
+  for (let k = 1; k < 4; k++) { x.beginPath(); x.moveTo(0, top * k / 4); x.lineTo(W, top * k / 4); x.stroke(); }
+  for (let i = 0; i < n; i++) {
+    const f = i / n; let v = .08 + Math.random() * .08;
+    for (const p of peaks) v += p.a * Math.exp(-(((f - p.f) / .018) ** 2));
+    fftH[i] = Math.max(v, fftH[i] * .9);
+    const h = Math.min(1, fftH[i]) * (top - 14);
+    const gr = x.createLinearGradient(0, top - h, 0, top); gr.addColorStop(0, C.cy); gr.addColorStop(1, C.bl);
+    x.fillStyle = gr; x.fillRect(i * bw + 1, top - h, Math.max(1, bw - 2), h);
+  }
+  const wh = H - top;
+  if (!wf || wf.width !== Math.round(W) || wf.height !== Math.round(wh)) { wf = document.createElement('canvas'); wf.width = Math.round(W); wf.height = Math.max(1, Math.round(wh)); }
+  const w = wf.getContext('2d');
+  w.drawImage(wf, 0, 1);
+  for (let i = 0; i < n; i++) { const v = Math.min(1, fftH[i]); w.fillStyle = `rgba(${Math.round(47 + v * 208 * (v > .8 ? 1 : 0))},${Math.round(60 + v * 170)},${Math.round(120 + v * 104)},${.25 + v * .75})`; w.fillRect(i * bw, 0, bw + 1, 1); }
+  x.drawImage(wf, 0, top, W, wh);
+  x.fillStyle = C.line; x.fillRect(0, top, W, 1);
+}
+
+const foots = {
+  wifi: () => `<span>alerts <b id="alr">${wf2.alerts}</b></span><span>last <b id="lst">${wf2.last}</b></span><span>click the scope to attack</span>`,
+  net: () => `<span>nodes <b>${nodes.length}</b></span><span>move your cursor to join the network</span>`,
+  qam: () => `<div class="ctrl"><label for="snr">SNR <b id="snrv">${snr} dB</b></label><input type="range" id="snr" min="2" max="30" step="1" value="${snr}"></div><span>symbol error rate <b id="ser">0.0000</b></span>`,
+  fft: () => `<span>three carriers, live waterfall</span><span>hover the spectrum to inject a tone</span>`
+};
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.m === m));
+  foot.innerHTML = foots[m]();
+  qErr = 0; qTot = 0;
+  g.x.fillStyle = C.bg; g.x.fillRect(0, 0, g.W, g.H);
+  const s = document.getElementById('snr');
+  if (s) s.addEventListener('input', () => { snr = +s.value; document.getElementById('snrv').textContent = snr + ' dB'; qErr = 0; qTot = 0; });
+}
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { setMode(b.dataset.m); auto = false; }));
+let auto = true;
+setMode('wifi');
+const draw = () => { const {x, W, H} = g; if (!W || !H) return; if (mode === 'wifi') drawWifi(x, W, H); else if (mode === 'net') drawNet(x, W, H); else if (mode === 'qam') drawQam(x, W, H); else drawFft(x, W, H); };
+let visible = true;
+const vo = new IntersectionObserver(es => { visible = es[0].isIntersecting; });
+vo.observe(cv);
+if (reduce) { draw(); }
+else {
+  const loop = () => {
+    if (visible) { frame++; draw(); if (auto && frame % 720 === 0) setMode({wifi: 'net', net: 'qam', qam: 'fft', fft: 'wifi'}[mode]); if (mode === 'wifi' && frame % 10 === 0) { const a = document.getElementById('alr'), l = document.getElementById('lst'); if (a) a.textContent = wf2.alerts; if (l) l.textContent = wf2.last; } if (mode === 'net' && frame % 30 === 0) { const f = document.querySelector('#cfoot b'); if (f) f.textContent = nodes.length; } }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+
+/* counters */
+if (!reduce) document.querySelectorAll('[data-n]').forEach(el => {
+  const end = +el.dataset.n, suf = el.textContent.replace(String(end), ''), t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0 - 1600) / 1200); if (k > 0) el.textContent = Math.round(end * (1 - (1 - k) ** 3)) + suf; if (k < 1) requestAnimationFrame(step); else el.textContent = end + suf; };
+  requestAnimationFrame(step);
+});
+
+/* journey */
+const J = [
+  {from:2018.7,to:2021.5,lab:'Baccalaureate',when:'2018 \u2192 2021',t:'Baccalaureate, Technical Mathematics',w:'Mohamed Hadjeres High School, Mohammadia, Algiers',p:'Applied mathematics, physics and engineering sciences.'},
+  {from:2021.8,to:2024.5,lab:'Licence',when:'2021 \u2192 2024',t:'Licence in Telecommunications',w:'USTHB, Faculty of Electrical Engineering',p:'Signals, networks and systems fundamentals. Final project on brain MRI segmentation. 180 ECTS.'},
+  {pin:2023.58,when:'Jul \u2192 Aug 2023',t:'Internship, Algeria Telecom',w:'Optical Support Maintenance Centre, Algiers',p:'Access Network Department of the Algiers Operational Telecommunications Directorate.'},
+  {pin:2026.2,when:'Mar \u2192 Apr 2026',t:'SOC internship, Algeria Telecom',w:'Security Operations Center, Mohammadia, Algiers',p:'Security incident analysis, threat monitoring and day-to-day cybersecurity operations with the SOC team.'},
+  {from:2024.7,to:2026.5,lab:'Master\u2019s degree',m:1,when:'2024 \u2192 2026',t:'Master\u2019s in Telecommunications',w:'USTHB, specialisation Telecommunication Systems',p:'Thesis on Wi-Fi security (WPA3, EAP-TLS) graded 17/20. Ranked 14th of 49, final year average 14.42/20, overall 12.63/20.'},
+  {pin:2026.5,when:'Feb \u2192 Jul 2026',t:'Cyber Security Bootcamp',w:'GOMYCODE, Bab Ezzouar',p:'Six months following the CompTIA Security+ (701) curriculum: threat analysis, SIEM, IDS/IPS, firewalls, cryptography, ISO 27001 and GDPR.'},
+  {from:2026.8,to:2027.95,lab:'Next',n:1,when:'2027',t:'Next: international Master\u2019s',w:'Communications engineering in Europe',p:'Applying to programmes in communications, ICT and electrical engineering.'}
+];
+const y0 = 2018, y1 = 2028, pc = v => ((v - y0) / (y1 - y0) * 100).toFixed(2) + '%';
+let tr = '<div class="axis">';
+for (let y = y0; y <= y1; y += 2) tr += `<span style="left:${pc(y)}">${y}</span>`;
+tr += '</div>' + (reduce ? '' : '<div class="pkt"></div>') + J.map(j => j.pin != null ? '' : `<div class="seg${j.m ? ' m' : ''}${j.n ? ' n' : ''}" style="left:${pc(j.from)};width:calc(${pc(j.to)} - ${pc(j.from)})">${j.lab}</div>`).join('');
+document.getElementById('track').innerHTML = tr;
+document.getElementById('steps').innerHTML = J.slice().reverse().map(j => `<article class="step${j.m ? ' m' : ''}"><div class="when">${j.when}</div><h3>${j.t}</h3><div class="where">${j.w}</div><p>${j.p}</p></article>`).join('');
+
+/* projects with live art */
+const P = [
+  {big:1,a:'wifi',tag:'Master\u2019s thesis, Jan \u2192 Jun 2026',t:'Study and strengthening of Wi\u2011Fi security (WPA3, EAP\u2011TLS)',p:'My Master\u2019s thesis studied the weaknesses of Wi-Fi networks and how to harden them with WPA3 and certificate-based EAP-TLS authentication, right where my two fields meet: wireless communication and cybersecurity. Defended at USTHB with a grade of 17/20.',more:'The work focused on two layers of protection. WPA3 replaces the WPA2 handshake with SAE, which resists offline password cracking, and makes management frame protection mandatory against deauthentication attacks. EAP-TLS adds mutual certificate authentication through 802.1X and a RADIUS server, so clients and access points prove who they are and rogue or evil twin access points are rejected.',c:['WPA3','EAP-TLS','802.1X and RADIUS','Wi-Fi security','17/20']},
+  {a:'soc',tag:'Internship, Mar \u2192 Apr 2026',t:'Security Operations Center, Algeria Telecom',p:'Internship with the SOC team of Algeria Telecom in Mohammadia, Algiers, deepening my knowledge of security incident analysis, threat monitoring and cybersecurity operations.',more:'Seeing a real SOC at work connected my training on SIEM, IDS/IPS and firewalls to how a national operator watches its network and responds to threats.',c:['SOC','Incident analysis','Threat monitoring']},
+  {a:'mri',tag:'Licence final project, 2024',t:'Unsupervised segmentation of brain MRI',p:'Automatic segmentation of brain MRI into grey matter, white matter and cerebrospinal fluid, with tumour regions highlighted, in Python with K-Means and Fuzzy C-Means.',more:'Compared on real MRI data by number of classes, execution time, iterations and SNR: K-Means was faster, Fuzzy C-Means gave cleaner boundaries and a higher SNR. Supervised by Mr. Boulerbah Souissi, with Imad Eddine Kacha.',c:['Python','K-Means','Fuzzy C-Means','Medical imaging']},
+  {a:'fiber',tag:'Internship, summer 2023',t:'Optical access network, Algeria Telecom',p:'One-month internship at the Optical Support Maintenance Centre in the Access Network Department of Algeria Telecom, Algiers.',more:'Saw how an operator keeps its optical access network running, from technical support of commercial branches to maintenance of the fibre infrastructure.',c:['Optical fibre','Access networks','Operations']},
+  {a:'orbit',tag:'Team challenge, October 2022',t:'NASA International Space Apps Challenge',p:'Galactic Team Member in the NASA International Space Apps Challenge, solving challenges on Earth and in space with a team over one weekend.',more:'Fast collaborative problem solving under time pressure, alongside tech events with AIESEC and the MICRO CLUB at USTHB.',c:['Teamwork','Hackathon','Problem solving']},
+  {big:1,a:'shield',tag:'Training, 2025 \u2192 2026',t:'Cybersecurity track',p:'Cisco Junior Cybersecurity Analyst path, the Cybersecurity Defense Analyst pathway exam, and a six-month GOMYCODE bootcamp following the CompTIA Security+ (701) curriculum.',more:'Security fundamentals, threat analysis, defensive solutions (SIEM, IDS/IPS, firewalls), secure architectures, cryptography and compliance (ISO 27001, GDPR), practised with Nmap, Metasploit, Burp Suite, Wireshark, Aircrack-ng and Hashcat on Kali and Parrot Linux.',c:['Kali and Parrot Linux','Nmap','Metasploit','Burp Suite','Security+ (701) curriculum']}
+];
+document.getElementById('projList').innerHTML = P.map((p, i) => `<article class="proj${p.big ? ' big' : ''}"><div class="art"><canvas data-a="${p.a}" data-i="${i}"></canvas></div><div class="body"><div class="tag">${p.tag}</div><h3>${p.t}</h3><p>${p.p}</p><details><summary>More details</summary><p>${p.more}</p></details><div class="chips">${p.c.map(c => `<span class="chip">${c}</span>`).join('')}</div></div></article>`).join('');
+
+const touch = matchMedia('(hover: none)').matches, verb = touch ? 'tap' : 'hover';
+const arts = [...document.querySelectorAll('.proj canvas')].map(c => ({c, a: c.dataset.a, g: fit(c), hover: false, mri: null}));
+arts.forEach(o => { const p = o.c.closest('.proj'); p.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') o.hover = true; }); p.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') { o.hover = false; p.style.transform = ''; } }); p.addEventListener('click', e => { if (touch && !e.target.closest('summary,a,details')) o.hover = !o.hover; }); p.addEventListener('pointermove', e => { if (reduce || e.pointerType === 'touch') return; const r = p.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5; p.style.transform = `perspective(900px) rotateY(${dx * 4}deg) rotateX(${-dy * 4}deg)`; }); });
+const aro = new ResizeObserver(() => arts.forEach(o => { o.g = fit(o.c); o.mri = null; }));
+arts.forEach(o => aro.observe(o.c));
+const artFns = {
+  wifi(o, t) { const {x, W, H} = o.g; x.fillStyle = C.bg; x.fillRect(0, 0, W, H); const ax = W * .46, ay = H / 2, mR = Math.max(W, H) * .55;
+    for (let k = 0; k < 4; k++) { const R = (t * 40 + k * mR / 4) % mR; x.strokeStyle = `rgba(47,230,224,${(1 - R / mR) * .45})`; x.lineWidth = 1.5; x.beginPath(); x.arc(ax, ay, R, -1.1, 1.1); x.stroke(); x.beginPath(); x.arc(ax, ay, R, Math.PI - 1.1, Math.PI + 1.1); x.stroke(); }
+    const rx = W * .1, ry = H * .5;
+    x.setLineDash([4, 4]); x.strokeStyle = 'rgba(234,242,255,.35)'; x.beginPath(); x.moveTo(rx + 22, ry); x.lineTo(ax - 14, ay); x.stroke(); x.setLineDash([]);
+    x.fillStyle = C.panel || '#0f1828'; x.strokeStyle = C.ink; x.lineWidth = 1.5; x.fillRect(rx - 20, ry - 26, 40, 52); x.strokeRect(rx - 20, ry - 26, 40, 52);
+    for (let k = 0; k < 3; k++) { x.fillStyle = k === 1 ? C.cy : C.mute; x.fillRect(rx - 13, ry - 18 + k * 14, 26, 4); }
+    x.font = '12px JetBrains Mono, monospace'; x.fillStyle = C.mute; x.textAlign = 'center'; x.fillText('RADIUS', rx, ry + 44); x.textAlign = 'start';
+    const cl = [[-.18, -.32], [-.16, .3], [.14, -.34], [.12, .32], [.02, -.04]].map(([u, v]) => [ax + u * W, ay + v * H]);
+    cl.forEach(([cx, cy]) => { x.strokeStyle = 'rgba(76,125,255,.3)'; x.beginPath(); x.moveTo(ax, ay); x.lineTo(cx, cy); x.stroke(); x.fillStyle = C.bl; x.beginPath(); x.arc(cx, cy, 5, 0, 7); x.fill(); });
+    for (let j = 0; j < 2; j++) { const k = (t * .7 + j / 2) % 1; x.fillStyle = C.cy; x.beginPath(); x.arc(rx + 22 + (ax - 36 - rx) * k, ry, 2.6, 0, 7); x.fill(); }
+    x.fillStyle = C.cy; x.fillRect(ax - 14, ay - 7, 28, 14);
+    const ix = W * .88, iy = H * .5, tg = cl[3];
+    o.m = o.hover ? Math.min(1, (o.m || 0) + .05) : Math.max(0, (o.m || 0) - .05);
+    if (o.m < .5) { for (let j = 0; j < 3; j++) { const k = (t * .9 + j / 3) % 1; x.fillStyle = C.co; x.beginPath(); x.arc(ix + (tg[0] - ix) * k, iy + (tg[1] - iy) * k, 3, 0, 7); x.fill(); } }
+    x.fillStyle = C.co; x.beginPath(); x.moveTo(ix, iy - 8); x.lineTo(ix + 8, iy); x.lineTo(ix, iy + 8); x.lineTo(ix - 8, iy); x.closePath(); x.fill();
+    if (o.m > 0) { x.globalAlpha = o.m; x.strokeStyle = C.cy; x.lineWidth = 2.5; x.beginPath(); x.arc(ix, iy, 22, 0, 7); x.stroke(); x.globalAlpha = 1; }
+    x.fillStyle = o.m > .5 ? C.cy : C.mute; x.fillText(o.m > .5 ? 'evil twin rejected: EAP-TLS mutual authentication' : verb + 'to turn on WPA3 + EAP-TLS', 12, H - 12); },
+  soc(o, t) { const {x, W, H} = o.g; x.fillStyle = '#050810'; x.fillRect(0, 0, W, H); x.font = '12px JetBrains Mono, monospace';
+    const L = ['fw    allow  tcp/443  10.2.4.18', 'auth  login ok  user=noc-ops', 'ids   ALERT  port scan detected', 'dns   query  update.server.local', 'fw    drop   tcp/445  external', 'siem  ALERT  5 failed SSH logins', 'proxy allow  portal.at.dz', 'ids   ALERT  suspicious beacon', 'auth  login ok  user=analyst', 'fw    allow  udp/53   10.2.0.2'];
+    const lh = 19, sp = o.hover ? 34 : 14, off = t * sp, base = Math.floor(off / lh), n = Math.ceil(H / lh) + 1;
+    for (let i = 0; i < n; i++) { const idx = base + i, e = L[idx % L.length], a = e.includes('ALERT'), s = 28800 + idx * 7, tm = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(v => String(v).padStart(2, '0')).join(':'), y = i * lh - (off % lh) + 15;
+      x.fillStyle = a ? (o.hover ? C.cy : C.co) : C.mute; x.fillText(`${tm}  ${e}${a && o.hover ? '  [triaged]' : ''}`, 12, y); }
+    x.fillStyle = 'rgba(5,8,16,.85)'; x.fillRect(W - 128, 10, 116, 26); x.fillStyle = o.hover ? C.cy : C.co; x.fillText(o.hover ? 'analyst on duty' : verb + 'to triage', W - 120, 27); },
+  qam(o, t) { const {x, W, H} = o.g; x.fillStyle = 'rgba(12,19,34,.3)'; x.fillRect(0, 0, W, H); const s = Math.min(W, H) / 9, cx = W / 2, cy = H / 2, sg = o.hover ? .12 : .32;
+    for (let k = 0; k < 30; k++) { const i = lv[Math.floor(Math.random() * 4)], q = lv[Math.floor(Math.random() * 4)]; x.fillStyle = Math.random() < .5 ? C.cy : C.bl; x.fillRect(cx + (i + gauss() * sg) * s, cy - (q + gauss() * sg) * s, 2, 2); } },
+  mri(o, t) { const {x, W, H} = o.g; if (!o.mri) { o.mri = []; let s2 = 5; const r2 = () => (s2 = s2 * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 520; i++) { const a = r2() * 6.283, rr = Math.sqrt(r2()); o.mri.push({a, rr, k: rr < .4 ? 0 : rr < .75 ? 1 : 2}); } }
+    x.fillStyle = C.bg; x.fillRect(0, 0, W, H); const cx = W / 2, cy = H / 2, rx = Math.min(W * .32, H * .62), ry = rx * .72, mix = o.hover ? Math.min(1, (o.m = (o.m || 0) + .04)) : Math.max(0, (o.m = (o.m || 0) - .04));
+    const cols = [C.cy, C.bl, C.co]; x.strokeStyle = C.line; x.lineWidth = 2; x.beginPath(); x.ellipse(cx, cy, rx * 1.08, ry * 1.12, 0, 0, 7); x.stroke();
+    for (const d of o.mri) { const w = 1 + .04 * Math.sin(t * 2 + d.a * 3); x.fillStyle = mix > .02 ? cols[d.k] : C.mute; x.globalAlpha = mix > .02 ? .4 + mix * .6 : .5; x.fillRect(cx + Math.cos(d.a) * d.rr * rx * w, cy + Math.sin(d.a) * d.rr * ry * w, 2.4, 2.4); } x.globalAlpha = 1;
+    x.font = '12px JetBrains Mono, monospace'; x.fillStyle = C.mute; x.fillText(mix > .5 ? 'clustered: 3 classes' : verb + 'to segment', 12, H - 12); },
+  fiber(o, t) { const {x, W, H} = o.g; x.fillStyle = C.bg; x.fillRect(0, 0, W, H); for (let i = 0; i < 9; i++) { const off = (i - 4) * 9; x.strokeStyle = i === 4 ? C.cy : 'rgba(76,125,255,.45)'; x.lineWidth = i === 4 ? 3 : 1.5; x.beginPath(); for (let k = 0; k <= 60; k++) { const px = k / 60 * W, py = H / 2 + off + Math.sin(k / 60 * 6 + i * .3) * H * .18; k ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); }
+    const sp = o.hover ? .5 : .2; for (let j = 0; j < 4; j++) { const k = ((t * sp + j / 4) % 1), px = k * W, py = H / 2 + Math.sin(k * 6 + 1.2) * H * .18; x.fillStyle = C.cy; x.shadowColor = C.cy; x.shadowBlur = 14; x.beginPath(); x.arc(px, py, 3.5, 0, 7); x.fill(); x.shadowBlur = 0; } },
+  orbit(o, t) { const {x, W, H} = o.g; x.fillStyle = C.bg; x.fillRect(0, 0, W, H); const cx = W / 2, cy = H / 2, R = Math.min(W, H) * .2; x.fillStyle = C.bl; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill(); x.fillStyle = 'rgba(47,230,224,.35)'; x.beginPath(); x.arc(cx - R * .3, cy - R * .3, R * .7, 0, 7); x.fill();
+    const sp = o.hover ? 1.6 : .6; [[R * 2.6, R * .9, -.2, 1], [R * 2, R * 1.4, .5, -1.3]].forEach(([a, b, rot, dir], idx) => { x.save(); x.translate(cx, cy); x.rotate(rot); x.strokeStyle = idx ? 'rgba(76,125,255,.5)' : C.cy; x.lineWidth = 1.5; x.beginPath(); x.ellipse(0, 0, a, b, 0, 0, 7); x.stroke(); const an = t * sp * dir + idx; x.fillStyle = idx ? C.co : C.cy; x.fillRect(Math.cos(an) * a - 5, Math.sin(an) * b - 3, 10, 6); x.restore(); }); },
+  shield(o, t) { const {x, W, H} = o.g; x.fillStyle = C.bg; x.fillRect(0, 0, W, H); x.font = '12px JetBrains Mono, monospace'; const cols = Math.floor(W / 14); for (let i = 0; i < cols; i++) { const sp = (i * 37 % 7 + 3) * (o.hover ? 1.8 : 1), y = ((t * 40 * sp / 5 + i * 53) % (H + 40)) - 20; x.fillStyle = `rgba(47,230,224,${.15 + (i % 3) * .1})`; x.fillText(((i * 7 + Math.floor(t * 3)) % 2).toString(), i * 14 + 4, y); }
+    const cx = W / 2, cy = H / 2, s = Math.min(W, H) * .32; x.fillStyle = C.bg; x.strokeStyle = o.hover ? C.cy : C.co; x.lineWidth = 3; x.beginPath(); x.moveTo(cx, cy - s); x.lineTo(cx + s * .8, cy - s * .6); x.quadraticCurveTo(cx + s * .7, cy + s * .6, cx, cy + s); x.quadraticCurveTo(cx - s * .7, cy + s * .6, cx - s * .8, cy - s * .6); x.closePath(); x.fill(); x.stroke();
+    x.strokeStyle = o.hover ? C.cy : C.co; x.beginPath(); if (o.hover) { x.moveTo(cx - s * .3, cy); x.lineTo(cx - s * .05, cy + s * .25); x.lineTo(cx + s * .35, cy - s * .2); } else { x.arc(cx, cy - s * .05, s * .18, Math.PI, 0); x.rect(cx - s * .28, cy - s * .05, s * .56, s * .4); } x.stroke(); }
+};
+let at = 0;
+const artVis = new Map();
+const aio = new IntersectionObserver(es => es.forEach(e => artVis.set(e.target, e.isIntersecting)));
+arts.forEach(o => aio.observe(o.c));
+const artLoop = () => { at += 1 / 60; arts.forEach(o => { if ((artVis.get(o.c) !== false || !o.done) && o.g.W) { artFns[o.a](o, at); o.done = 1; } }); if (!reduce) requestAnimationFrame(artLoop); };
+artLoop();
+if (reduce) setTimeout(() => arts.forEach(o => { o.mri = null; o.g = fit(o.c); artFns[o.a](o, 1); }), 300);
+
+/* skills */
+const ic = {
+  tel: '<svg viewBox="0 0 24 24" fill="none" stroke="#2fe6e0" stroke-width="2" stroke-linecap="round"><path d="M12 13v8M8 21h8"/><circle cx="12" cy="11" r="2"/><path d="M8.5 7.5a5 5 0 0 0 0 7M15.5 7.5a5 5 0 0 1 0 7M5.6 4.6a9 9 0 0 0 0 12.8M18.4 4.6a9 9 0 0 1 0 12.8"/></svg>',
+  sec: '<svg viewBox="0 0 24 24" fill="none" stroke="#ff5c5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  des: '<svg viewBox="0 0 24 24" fill="none" stroke="#f5c84b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg>',
+  code: '<svg viewBox="0 0 24 24" fill="none" stroke="#4c7dff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>'
+};
+const S = [
+  {i:'tel',c:'#2fe6e0',h:'Telecommunications',p:'My Master\u2019s field: how signals are generated, transmitted, received and processed, and the tools to simulate them.',k:['Communication systems','Wireless and mobile networks','Network architecture','Signal processing','Optical access networks','Image processing','MATLAB','Atoll','OptiSystem','ADS','Xilinx','Cisco Packet Tracer']},
+  {i:'sec',c:'#ff5c5c',h:'Cybersecurity',p:'Securing systems and networks, from Wi-Fi hardening to SOC operations.',k:['WPA3 and EAP-TLS','SIEM','IDS/IPS','Firewalls','Nmap','Metasploit','Wireshark','Burp Suite','Hydra','Nikto','SQLmap','Aircrack-ng','Hashcat','Maltego','Kali, Parrot, Ubuntu']},
+  {i:'code',c:'#4c7dff',h:'Programming',p:'Languages I use to analyse data, program hardware and automate tasks.',k:['Python','C','JavaScript','SQL','Bash','Assembly','VHDL','MATLAB','Dart (Flutter)','HTML and CSS']},
+  {i:'des',c:'#f5c84b',h:'Design',p:'An interest I keep alongside engineering: clear interfaces and polished visuals.',k:['UI/UX design','Photoshop']}
+];
+document.getElementById('skillList').innerHTML = S.map(s => `<div class="skill" style="--c:${s.c}"><div class="ic">${ic[s.i]}</div><h3>${s.h}</h3><p>${s.p}</p><div class="chips">${s.k.map(k => `<span class="chip">${k}</span>`).join('')}</div></div>`).join('');
+
+/* certificates */
+const G = id => `https://drive.google.com/file/d/${id}/view?usp=sharing`;
+const CT = [
+  {f:'sec',d:'Jul 2026',t:'Cybersecurity Defense Analyst Pathway Exam',o:'Cisco Networking Academy',u:G('1v5KiXU3z4_q7130iL5cbfPcQX5sglSBd')},
+  {f:'sec',d:'Jun 2026',t:'Cyber Security Bootcamp, CompTIA Security+ (701) curriculum',o:'GOMYCODE, six months, in person',u:G('1LwIp1vBFXJZTDG5hgNH8HYideOfkCRoV')},
+  {f:'tel',d:'Aug 2025',t:'Certificate of Success, mobile phone electronics and repair',o:'E-PHONE School',u:G('16qVkAUGVZv-bdQHkcCfjjZgBf_ApIJ4o')},
+  {f:'sec',d:'May 2025',t:'Junior Cybersecurity Analyst Career Path',o:'Cisco Networking Academy',u:G('1O8zl06hZCoufEqTg4zNbMzTdSRVOQQXW')},
+  {f:'tel',d:'Sep 2023',t:'Practical Internship Certificate, optical access network',o:'Algeria Telecom, Algiers',u:G('1kf6Q2HG88gg9HnSYHaT9fk_OeVvqnuy5')},
+  {f:'com',d:'Oct 2022',t:'Galactic Team Member',o:'NASA International Space Apps Challenge',u:G('1gIbbymNF3M_l_94b7QEBXQssRfBSPYAK')},
+  {f:'com',d:'Jul 2022',t:'Certificate of Participation, AIE-TECH 2.0',o:'AIESEC in Babez',u:G('1DZbMBfBqOOX4Didpb7covaFOj4s8mEwK')},
+  {f:'tel',d:'Mar 2022',t:'Advanced JavaScript training',o:'MICRO CLUB, USTHB',u:G('1oMTxYVHPj8dJiyr3Mds9gtw-rOlw9zSZ')},
+  {f:'com',d:'Jul 2021',t:'Certificate of Appreciation, IT-School Project',o:'AIESEC in Babez and IT School',u:G('1z2HI0GcTkgguWMuSiZkbn0eF6TMvomBJ')}
+];
+const cc = {sec:['#ff5c5c','SEC'],tel:['#2fe6e0','TEL'],com:['#4c7dff','COM']};
+const certList = document.getElementById('certList');
+const renderCerts = f => { certList.innerHTML = CT.filter(c => f === 'all' || c.f === f).map(c => `<a class="cert" href="${c.u}" target="_blank" rel="noopener" style="--c:${cc[c.f][0]}"><div class="dot">${cc[c.f][1]}</div><div><b>${c.t}</b><span>${c.o}</span><em>${c.d} ↗ view certificate</em></div></a>`).join(''); };
+renderCerts('all');
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderCerts(b.dataset.f); }));
+
+/* terminal */
+const out = document.getElementById('tout'), inp = document.getElementById('tcmd');
+const esc = s => s.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const CMDS = {
+  help: () => '<span class="h">available commands</span>\n  whoami     who I am\n  master     my Master\u2019s degree\n  thesis     my Master\u2019s thesis\n  education  full path, internships included\n  skills     what I work with\n  tools      my security toolbox\n  scan       scan nearby Wi-Fi (demo)\n  ping       ping USTHB\n  certs      certificates and trainings\n  languages  languages I speak\n  social     GitHub and LinkedIn\n  contact    how to reach me\n  clear      clear the screen',
+  thesis: () => '<span class="h">Study and strengthening of Wi-Fi security (WPA3, EAP-TLS)</span>\nMaster\u2019s thesis, USTHB, Jan \u2192 Jun 2026\ngrade     17/20\nlayers    WPA3 (SAE, management frame protection)\n          EAP-TLS (802.1X, RADIUS, mutual certificates)',
+  tools: () => 'recon      Nmap, Maltego, Nikto\nexploit    Metasploit, SQLmap, Hydra\nweb        Burp Suite\nwireless   Aircrack-ng\ncracking   Hashcat\ntraffic    Wireshark\nsystems    Kali, Parrot, Ubuntu, Windows',
+  social: () => 'linkedin  linkedin.com/in/anis-abbas-993218217\ngithub    github.com/anisiano',
+  education: () => '2026          Cyber Security Bootcamp, GOMYCODE (Feb \u2192 Jul)\n2024 \u2192 2026  Master\u2019s, Telecommunication Systems, USTHB\n2026          SOC internship, Algeria Telecom (Mar \u2192 Apr)\n2021 \u2192 2024  Licence in Telecommunications, USTHB\n2023          Internship, Algeria Telecom, optical access network\n2018 \u2192 2021  Baccalaureate, Technical Mathematics',
+  whoami: () => 'Anis Abbas\nTelecommunications engineer, Algiers, Algeria\nMaster’s in Telecommunication Systems, USTHB\n<span class="d">status: applying to international Master’s programmes for 2027</span>',
+  master: () => '<span class="h">Master’s in Telecommunications</span>\nspecialisation  Telecommunication Systems\nuniversity      USTHB, Algiers\nthesis topic    Wi-Fi security (WPA3, EAP-TLS)\nthesis grade    17/20\nfinal year      14.42/20\noverall         12.63/20\nranking         14th of 49',
+  skills: () => S.map(s => `<span class="h">${s.h.toLowerCase()}</span>\n  ${s.k.join(', ')}`).join('\n'),
+  certs: () => CT.map(c => `${c.d.padEnd(9)} ${c.t}`).join('\n'),
+  languages: () => 'kabyle    native, mother tongue\narabic    native\nenglish   B2, IELTS Academic 6.5\nfrench    B2, TCF\nitalian   A1, learning',
+  contact: () => 'email     anisabbas211@gmail.com\nlinkedin  linkedin.com/in/anis-abbas-993218217\nlocation  Algiers, Algeria',
+  sudo: () => '<span class="e">permission denied: nice try</span>',
+  scan: () => { const n = ['USTHB-Campus','AT-Fibre-5G','Cafe-Guest','HomeBox-2.4','Lab-IoT']; return '<span class="d">scanning nearby Wi-Fi (demo data)</span>\nSSID            CH   SIGNAL   SECURITY\n' + n.map((s, i) => `${s.padEnd(16)}${String([1,6,11,36,44][i]).padEnd(5)}${(-40 - Math.floor(Math.random() * 45) + ' dBm').padEnd(9)}${['WPA3','WPA2','OPEN','WPA2','WPA2'][i]}`).join('\n') + '\n<span class="e">warning: Cafe-Guest is open, avoid it</span>'; },
+  ping: () => [0,1,2,3].map(i => `64 bytes from usthb.dz: icmp_seq=${i + 1} time=${(8 + Math.random() * 14).toFixed(1)} ms`).join('\n') + '\n<span class="d">4 packets sent, 4 received, 0% loss</span>'
+};
+const print = (cmd, res) => { out.innerHTML += `<span class="p">abbas@anis:~$</span> ${esc(cmd)}\n${res}\n\n`; out.scrollTop = out.scrollHeight; };
+const run = raw => { const cmd = raw.trim().toLowerCase(); if (!cmd) return; if (cmd === 'clear') { out.innerHTML = ''; return; } const f = CMDS[cmd.split(' ')[0]]; print(raw.trim(), f ? f() : `<span class="e">command not found: ${esc(cmd)}</span>\n<span class="d">type help to see what I can answer</span>`); };
+document.getElementById('tform').addEventListener('submit', e => { e.preventDefault(); run(inp.value); inp.value = ''; });
+document.getElementById('hints').innerHTML = ['whoami','master','thesis','education','skills','tools','scan','ping','certs','social','contact','help'].map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
+document.getElementById('hints').addEventListener('click', e => { const b = e.target.closest('button'); if (b) run(b.dataset.c); });
+out.innerHTML = '<span class="d">anis-shell 1.0, type help for commands</span>\n\n';
+run('whoami');
+
+/* active nav */
+const links = [...document.querySelectorAll('#links a')];
+const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s => so.observe(s));
+
+/* mobile menu */
+const navEl = document.querySelector('nav'), mb = document.getElementById('menuBtn');
+mb.addEventListener('click', () => { const o = navEl.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
+links.forEach(a => a.addEventListener('click', () => { navEl.classList.remove('open'); mb.setAttribute('aria-expanded', false); }));
+
+/* cursor glow and shortcut */
+const glow = document.getElementById('glow');
+if (!reduce && matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => { glow.style.opacity = 1; glow.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; });
+addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== inp) { e.preventDefault(); document.getElementById('terminal').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); setTimeout(() => inp.focus({preventScroll: true}), 400); } });
+
+/* copy */
+const cb = document.getElementById('copyBtn');
+cb.addEventListener('click', async () => { try { await navigator.clipboard.writeText('anisabbas211@gmail.com'); cb.textContent = 'Copied'; } catch (e) { cb.textContent = 'Select the address above'; } setTimeout(() => cb.textContent = 'Copy email', 2000); });
+}
+</script>
+</body>
+</html>
